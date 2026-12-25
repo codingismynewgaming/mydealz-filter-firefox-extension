@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file.
 
+## Unreleased
+
+### Added
+- **Safari on macOS (experimental)**: Added `safari/manifest.json` and `scripts/build-safari.mjs`, which packages the shared `app-files` sources for Safari 16.4 or later.
+
+### Fixed
+- **Shortcut settings in Safari**: The shortcut button now shows the manual hint instead of trying to open a `chrome://` page.
+
 ## 1.1.1 - 2026-11-21
 
 ### Fixed

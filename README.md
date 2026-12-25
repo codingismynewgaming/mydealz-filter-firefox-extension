@@ -28,6 +28,17 @@ Direkt über den [Firefox Add-ons Store](https://addons.mozilla.org/de/firefox/a
 2. In Edge `edge://extensions` öffnen und den **Entwicklermodus** aktivieren.
 3. Auf **Entpackte Erweiterung laden** klicken und den entpackten Ordner auswählen.
 
+### Safari auf dem Mac (experimentell)
+Temporäre Installation ohne Xcode und ohne Apple-Entwicklerkonto:
+
+1. Die Datei `mydealz-de-filter-safari-vX.Y.Z.zip` von [GitHub Releases](https://github.com/codingismynewgaming/mydealz-filter-firefox-extension/releases) herunterladen oder selbst bauen (siehe unten).
+2. In **Safari → Einstellungen → Erweitert** die Option **Funktionen für Webentwickler anzeigen** aktivieren.
+3. In **Einstellungen → Entwickler** auf **Temporäre Erweiterung hinzufügen…** klicken und das ZIP oder den entpackten Ordner auswählen.
+4. In **Einstellungen → Erweiterungen** die Erweiterung aktivieren.
+5. mydealz.de öffnen, auf das Symbol in der Symbolleiste klicken, den Zugriff auf mydealz.de erlauben und die Seite neu laden.
+
+Safari entfernt temporäre Erweiterungen beim Beenden oder nach 24 Stunden. Vorher am besten ein JSON-Backup exportieren. Einstellungen werden in Safari nicht zwischen Geräten synchronisiert.
+
 ### Manuelle XPI-Installation (Firefox)
 1. Die aktuelle `.xpi`-Datei von [GitHub Releases](https://github.com/codingismynewgaming/mydealz-filter-firefox-extension/releases) herunterladen.
 2. In Firefox `about:addons` öffnen und die Datei per Drag-and-drop hineinziehen.
@@ -41,6 +52,12 @@ npm run build:edge
 ```
 
 Die Edge-Version liegt danach als Paket und entpackter Ordner unter `builds/`.
+
+Die Safari-Version wird genauso gebaut, ohne Mac und ohne weitere Abhängigkeiten:
+
+```bash
+node scripts/build-safari.mjs
+```
 
 ## Datenschutz
 

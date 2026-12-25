@@ -170,6 +170,15 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         }
       }
 
+      // Safari has no shortcut settings page that an extension can open.
+      if (chrome.runtime.getURL("").startsWith("safari-web-extension://")) {
+        sendResponse({
+          status: "unsupported",
+          message: "Safari has no page for extension shortcuts.",
+        });
+        return;
+      }
+
       try {
         const shortcutsUrl =
           typeof navigator !== "undefined" && /Edg\//.test(navigator.userAgent)

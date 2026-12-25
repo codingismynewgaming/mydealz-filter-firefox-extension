@@ -486,6 +486,17 @@ const vue3SkeletonHtml = fs.readFileSync(path.join(__dirname, "fixtures/deal-car
   assert.equal(msgResponse.status, "opened");
   assert.equal(createdTabs[0]?.url, "edge://extensions/shortcuts");
 
+  // Safari must get the manual hint instead of a chrome:// tab
+  const { getURL } = swSandbox.chrome.runtime;
+  swSandbox.chrome.runtime.getURL = (rel) => `safari-web-extension://test-id/${rel}`;
+  const tabsBefore = createdTabs.length;
+  const safariResponse = await new Promise((resolve) => {
+    onMessageListeners[0]({ type: "openShortcutSettings" }, {}, resolve);
+  });
+  assert.equal(safariResponse.status, "unsupported");
+  assert.equal(createdTabs.length, tabsBefore);
+  swSandbox.chrome.runtime.getURL = getURL;
+
   const badgeResponse = await new Promise((resolve) => {
     onMessageListeners[0](
       { type: "updateBadge", count: 3, hiddenDeals: [{ title: "Test" }] },
@@ -544,7 +555,7 @@ const vue3SkeletonHtml = fs.readFileSync(path.join(__dirname, "fixtures/deal-car
   assert.ok(payload.statisticsGroups);
 }
 
-// 9. Verify Firefox & Edge manifest + AMO metadata consistency
+// 9. Verify Firefox, Edge & Safari manifest + AMO metadata consistency
 {
   const ffManifest = JSON.parse(
     fs.readFileSync(path.join(rootDir, "app-files/manifest.json"), "utf8")
@@ -562,6 +573,17 @@ const vue3SkeletonHtml = fs.readFileSync(path.join(__dirname, "fixtures/deal-car
       `Missing icon referenced in edge/manifest.json: ${iconRel}`
     );
   }
+
+  const safariManifest = JSON.parse(
+    fs.readFileSync(path.join(rootDir, "safari/manifest.json"), "utf8")
+  );
+  assert.equal(ffManifest.version, safariManifest.version);
+  assert.deepEqual(safariManifest.background, ffManifest.background);
+  assert.deepEqual(safariManifest.permissions, ffManifest.permissions);
+  assert.deepEqual(safariManifest.host_permissions, ffManifest.host_permissions);
+  assert.deepEqual(safariManifest.content_scripts, ffManifest.content_scripts);
+  assert.equal(safariManifest.browser_specific_settings?.gecko, undefined);
+  assert.ok(safariManifest.browser_specific_settings?.safari?.strict_min_version);
 
   const amoMetaPath = path.join(rootDir, "internals/amo-metadata.json");
   if (fs.existsSync(amoMetaPath)) {
